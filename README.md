@@ -1,6 +1,6 @@
 # BlendendFont
 
-Font discovery and `blendend` font loading.
+Font discovery and font loading for [`blendend`](https://github.com/narslan/blendend).
 
 `BlendendFont` scans configured and system font directories on startup, indexes font families and variations (`.ttf`, `.otf`) in an in-memory ETS table, and provides concise macros so you can load fonts in your `blendend` code without hardcoding filesystem paths.
 
