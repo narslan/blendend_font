@@ -177,17 +177,6 @@ defmodule BlendendFont.Registry do
     end
   end
 
-  defp display_path(abs_path, priv_fonts_dir) do
-    if String.starts_with?(abs_path, priv_fonts_dir) do
-      "priv/fonts/" <> Path.relative_to(abs_path, priv_fonts_dir)
-    else
-      case Path.relative_to_cwd(abs_path) do
-        ^abs_path -> abs_path
-        rel -> rel
-      end
-    end
-  end
-
   defp split_family_style(base) do
     case String.split(base, "-", parts: 2) do
       [family, style] -> {humanize(family), humanize(style)}
