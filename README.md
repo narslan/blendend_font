@@ -55,14 +55,14 @@ import BlendendFont
 
 ## Quick Reference: Functions vs. Macros
 
-| Function / Macro            | Input                         | Returns                         | When to Use                                          |
-| :-------------------------- | :---------------------------- | :------------------------------ | :--------------------------------------------------- |
-| `fetch(family)`             | `"Maple Mono"`                | `{:ok, %BlendendFont.Family{}}` | Listing all styles/weights in a UI dropdown          |
-| `fetch(family, style)`      | `"Maple Mono", "Bold"`        | `{:ok, %BlendendFont.Face{}}`   | Inspecting file `:path` or `:weight` metadata        |
-| `fetch_face(face_id)`       | `"maple-mono-bold"`           | `{:ok, %BlendendFont.Face{}}`   | Looking up a single file directly by filename slug   |
-| `face(family, style)`       | `"LXGW WenKai TC", "Regular"` | `Blendend.Text.Face.t()`        | Loading a Blend2D face for `create_with_features!/3` |
-| `font(family, size, style)` | `"Maple Mono", 22.0, "Bold"`  | `Blendend.Text.Font.t()`        | Standard one-line font loading for `text/4` drawing  |
-| `font_face(face_id, size)`  | `"maple-mono-bold", 22.0`     | `Blendend.Text.Font.t()`        | Loading a Blend2D font directly by filename slug     |
+| Function / Macro            | Input                         | Returns                         | When to Use                                         |
+| :-------------------------- | :---------------------------- | :------------------------------ | :-------------------------------------------------- |
+| `fetch(family)`             | `"Maple Mono"`                | `{:ok, %BlendendFont.Family{}}` | Listing all styles/weights in a UI dropdown         |
+| `fetch(family, style)`      | `"Maple Mono", "Bold"`        | `{:ok, %BlendendFont.Face{}}`   | Inspecting file `:path` or `:weight` metadata       |
+| `fetch_face(face_id)`       | `"maple-mono-bold"`           | `{:ok, %BlendendFont.Face{}}`   | Looking up a single file directly by filename slug  |
+| `face(family, style)`       | `"LXGW WenKai TC", "Regular"` | `Blendend.Text.Face.t()`        | Loading a blendend face for advanced functions      |
+| `font(family, size, style)` | `"Maple Mono", 22.0, "Bold"`  | `Blendend.Text.Font.t()`        | Standard one-line font loading for `text/4` drawing |
+| `font_face(face_id, size)`  | `"maple-mono-bold", 22.0`     | `Blendend.Text.Font.t()`        | Loading a font directly by filename slug            |
 
 ---
 
