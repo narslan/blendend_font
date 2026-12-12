@@ -28,16 +28,16 @@ defmodule BlendendFont do
   defdelegate refresh(), to: Registry
 
   @doc """
-  Loads a `Blendend.Font` by family name/slug and size, with an optional style.
+  Loads a `Blendend.Text.Font` by family name/slug and size, with an optional style.
 
       import BlendendFont
 
       font("Alegreya Sans", 28.0)
-      font("Alegreya Sans", 28.0, "Bold")
+      font("AlegreyaSans", 28.0, "Bold")
   """
   defmacro font(family, size, style \\ nil) do
     quote do
-      Blendend.load_font(
+      Blendend.Draw.load_font(
         BlendendFont.__font_path__(unquote(family), unquote(style)),
         unquote(size)
       )
@@ -45,7 +45,7 @@ defmodule BlendendFont do
   end
 
   @doc """
-  Loads a `Blendend.Font` directly by face ID (derived from filename).
+  Loads a `Blendend.Text.Font` directly by face ID (derived from filename).
 
       import BlendendFont
 
@@ -53,7 +53,7 @@ defmodule BlendendFont do
   """
   defmacro font_face(face_id, size) do
     quote do
-      Blendend.load_font(
+      Blendend.Draw.load_font(
         BlendendFont.__face_path__(unquote(face_id)),
         unquote(size)
       )

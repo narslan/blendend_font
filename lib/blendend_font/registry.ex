@@ -184,6 +184,12 @@ defmodule BlendendFont.Registry do
     end
   end
 
+  defp split_camel_case(string) do
+    string
+    |> String.replace(~r/([a-z0-9])([A-Z])/, "\\1 \\2")
+    |> String.replace(~r/([A-Z]+)([A-Z][a-z])/, "\\1 \\2")
+  end
+
   defp pick_variation([], _style), do: nil
 
   defp pick_variation(variations, nil) do
@@ -213,6 +219,7 @@ defmodule BlendendFont.Registry do
 
   defp humanize(string) do
     string
+    |> split_camel_case()
     |> String.replace(~r/[_-]+/, " ")
     |> String.split(~r/\s+/, trim: true)
     |> Enum.map_join(" ", fn
@@ -227,6 +234,7 @@ defmodule BlendendFont.Registry do
   defp normalize_id(id) do
     id
     |> to_string()
+    |> split_camel_case()
     |> String.downcase()
     |> String.replace(~r/[^a-z0-9]+/, "-")
     |> String.trim("-")
