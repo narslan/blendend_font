@@ -184,6 +184,12 @@ defmodule BlendendFont.Registry do
     end
   end
 
+  defp split_camel_case(string) do
+    string
+    |> String.replace(~r/([a-z0-9])([A-Z])/, "\\1 \\2")
+    |> String.replace(~r/([A-Z]+)([A-Z][a-z])/, "\\1 \\2")
+  end
+
   defp pick_variation([], _style), do: nil
 
   defp pick_variation(variations, nil) do
@@ -196,23 +202,27 @@ defmodule BlendendFont.Registry do
   end
 
   defp weight_from_style(style) do
-    down = String.downcase(style)
+    compact =
+      style
+      |> String.downcase()
+      |> String.replace(~r/[\s_-]+/, "")
 
     cond do
-      String.contains?(down, "thin") or String.contains?(down, "hairline") -> 100
-      String.contains?(down, "extralight") or String.contains?(down, "ultralight") -> 200
-      String.contains?(down, "light") -> 300
-      String.contains?(down, "medium") -> 500
-      String.contains?(down, "semibold") or String.contains?(down, "demibold") -> 600
-      String.contains?(down, "extrabold") or String.contains?(down, "ultrabold") -> 800
-      String.contains?(down, "bold") -> 700
-      String.contains?(down, "black") or String.contains?(down, "heavy") -> 900
+      String.contains?(compact, "thin") or String.contains?(compact, "hairline") -> 100
+      String.contains?(compact, "extralight") or String.contains?(compact, "ultralight") -> 200
+      String.contains?(compact, "light") -> 300
+      String.contains?(compact, "medium") -> 500
+      String.contains?(compact, "semibold") or String.contains?(compact, "demibold") -> 600
+      String.contains?(compact, "extrabold") or String.contains?(compact, "ultrabold") -> 800
+      String.contains?(compact, "bold") -> 700
+      String.contains?(compact, "black") or String.contains?(compact, "heavy") -> 900
       true -> 400
     end
   end
 
   defp humanize(string) do
     string
+    |> split_camel_case()
     |> String.replace(~r/[_-]+/, " ")
     |> String.split(~r/\s+/, trim: true)
     |> Enum.map_join(" ", fn
@@ -227,6 +237,7 @@ defmodule BlendendFont.Registry do
   defp normalize_id(id) do
     id
     |> to_string()
+    |> split_camel_case()
     |> String.downcase()
     |> String.replace(~r/[^a-z0-9]+/, "-")
     |> String.trim("-")
