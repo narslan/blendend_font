@@ -20,7 +20,7 @@ defmodule BlendendFont.MixProject do
 
   defp deps do
     [
-      {:blendend, "~> 0.4"}
+      {:blendend, "~> 0.5"}
     ]
   end
 end
